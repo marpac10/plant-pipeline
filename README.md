@@ -2,7 +2,7 @@
 
 End-to-end IoT data pipeline that monitors the soil moisture of a Hypoestes plant.
 
-> Work in progress: currently validating the Databricks connectivity.
+> Work in progress: Databricks connectivity validated and local Kafka broker up and running. Next: ingestion API and simulator.
 
 ## Planned architecture
 ESP32 / simulator → FastAPI → Kafka
@@ -16,3 +16,15 @@ ESP32 / simulator → FastAPI → Kafka
 4. `python databricks/check_upload.py`
 5. `python databricks/check_read.py` (needs the `workspace.plant.test_read` table)
 6. `pip install -r dbt/requirements.txt`, then `dotenv -f .env run -- dbt debug --project-dir dbt --profiles-dir dbt`
+
+## Run Kafka locally
+Requires Docker Desktop.
+
+1. Start the broker: `docker compose up -d`
+2. Create the topic (only the first time):
+   ```bash
+   docker exec -it kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --topic readings --partitions 3 --replication-factor 1
+   ```
+3. Stop it with `docker compose down` (add `-v` to also delete the data)
+
+Clients on the host connect to `localhost:9092`, containers to `kafka:19092`.
