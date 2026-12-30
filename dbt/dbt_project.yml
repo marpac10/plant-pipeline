@@ -1,0 +1,4 @@
+name: plant_pipeline
+version: "1.0.0"
+profile: plant_pipeline    
+model-paths: ["models"]
