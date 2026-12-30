@@ -14,3 +14,5 @@ ESP32 / simulator → FastAPI → Kafka
 2. `pip install -r databricks/requirements.txt`
 3. Copy `.env.example` to `.env` and fill in the values
 4. `python databricks/check_upload.py`
+5. `python databricks/check_read.py` (needs the `workspace.plant.test_read` table)
+6. `pip install -r dbt/requirements.txt`, then `dotenv -f .env run -- dbt debug --project-dir dbt --profiles-dir dbt`
