@@ -63,7 +63,9 @@ def create_reading(reading: Reading, request: Request) -> dict[str, str]:
 
     producer = request.app.state.producer
     try:
-        producer.produce(TOPIC, key=reading.plant_id, value=json.dumps(event), on_delivery=on_delivery)
+        producer.produce(
+            TOPIC, key=reading.plant_id, value=json.dumps(event), on_delivery=on_delivery
+        )
         pending = producer.flush(6)
     except BufferError:
         raise HTTPException(status_code=503, detail="Coda Kafka piena") from None
