@@ -28,3 +28,14 @@ Requires Docker Desktop.
 3. Stop it with `docker compose down` (add `-v` to also delete the data)
 
 Clients on the host connect to `localhost:9092`, containers to `kafka:19092`.
+
+## Run the API and simulator
+
+Set `API_KEY` in `.env`, then:
+
+```bash
+docker compose --profile sim up -d --build
+docker compose logs -f simulator
+```
+
+API docs: http://localhost:8000/docs
