@@ -8,3 +8,6 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["api", "simulator"]
+
+addopts = "-m 'not integration'"   # pytest normale li salta
+markers = ["integration: richiede Kafka e API accesi"]
