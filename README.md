@@ -39,3 +39,15 @@ docker compose logs -f simulator
 ```
 
 API docs: http://localhost:8000/docs
+
+
+## Tests and CI
+
+```powershell
+pip install -r requirements-dev.txt
+ruff check .
+ruff format --check .
+pytest
+```
+
+GitHub Actions runs lint, tests, `dbt parse` and Docker builds on every pull request.

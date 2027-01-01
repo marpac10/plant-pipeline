@@ -5,7 +5,6 @@ import time
 import httpx
 
 API_URL = os.environ.get("API_URL", "http://localhost:8000")
-API_KEY = os.environ["API_KEY"]
 PLANT_ID = os.environ.get("PLANT_ID", "hypoestes-sim")
 INTERVAL = float(os.environ.get("SIM_INTERVAL", "10"))  # secondi reali tra due letture
 
@@ -28,8 +27,9 @@ def step(moisture: int, pump_on: bool, lock: int) -> tuple[int, bool, int]:
 
 
 def main() -> None:
+    api_key = os.environ["API_KEY"]
     moisture, pump_on, lock = 1800, False, 0
-    with httpx.Client(base_url=API_URL, headers={"X-API-Key": API_KEY}, timeout=10) as client:
+    with httpx.Client(base_url=API_URL, headers={"X-API-Key": api_key}, timeout=10) as client:
         while True:
             moisture, pump_on, lock = step(moisture, pump_on, lock)
             payload = {"plant_id": PLANT_ID, "moisture": moisture, "pump_on": pump_on}

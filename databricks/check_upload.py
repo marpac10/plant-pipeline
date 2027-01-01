@@ -1,9 +1,10 @@
 import io
-from dotenv import load_dotenv
-from databricks.sdk import WorkspaceClient
 
-load_dotenv()            # legge .env
-w = WorkspaceClient()    # prende da solo DATABRICKS_HOST e DATABRICKS_TOKEN
+from databricks.sdk import WorkspaceClient
+from dotenv import load_dotenv
+
+load_dotenv()  # legge .env
+w = WorkspaceClient()  # prende da solo DATABRICKS_HOST e DATABRICKS_TOKEN
 
 folder = "/Volumes/workspace/plant/landing"
 data = io.BytesIO(b'{"plant_id":"test","moisture":1500}\n')  # file finto in memoria
