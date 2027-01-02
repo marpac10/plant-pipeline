@@ -2,19 +2,15 @@
 
 End-to-end IoT data pipeline that monitors the soil moisture of a Hypoestes plant.
 
-> Work in progress: ingestion (API, simulator, Kafka) and the live consumer to Supabase are in place. Next: Streamlit dashboard.
+> Work in progress: ingestion (API, simulator, Kafka) and the live consumer to Supabase are in place. Next: the live consumer and the Streamlit dashboard are in place. Next: historical consumer.
 
 ## Architecture
 ESP32 (planned) / simulator → FastAPI → Kafka
-- live: consumer → Supabase → Streamlit (planned)
+- live: consumer → Supabase → Streamlit
 - history (planned): Databricks (Bronze, Silver, Gold with dbt), orchestrated by Airflow
 
 Watering notifications are handled by Blynk, directly from the ESP32.
 
-## Planned architecture
-ESP32 / simulator → FastAPI → Kafka
-- live: Supabase → Streamlit, ntfy alerts
-- history: Databricks (Bronze, Silver, Gold with dbt), orchestrated by Airflow
 
 ## Setup
 1. `python -m venv .venv` and `.\.venv\Scripts\Activate.ps1`
@@ -58,6 +54,12 @@ API docs: http://localhost:8000/docs
    ```
 4. Stop it with `docker compose --profile sim --profile live down`
 
+## Run the dashboard
+
+1. Run `consumers/live/schema.sql` (it includes the read-only policy)
+2. Create `.streamlit/secrets.toml` with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`
+3. `pip install -r dashboard/requirements.txt`
+4. `streamlit run dashboard/app.py`
 
 ## Tests and CI
 

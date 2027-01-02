@@ -11,3 +11,9 @@ create table if not exists public.readings (
 alter table public.readings enable row level security;
 
 grant select, insert, delete on public.readings to service_role;
+
+-- dashboard: sola lettura
+revoke all on public.readings from anon, authenticated;
+grant select on public.readings to anon;
+drop policy if exists "dashboard read" on public.readings;
+create policy "dashboard read" on public.readings for select to anon using (true);
