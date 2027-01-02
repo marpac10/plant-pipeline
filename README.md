@@ -2,12 +2,15 @@
 
 End-to-end IoT data pipeline that monitors the soil moisture of a Hypoestes plant.
 
-> Work in progress: Databricks connectivity validated and local Kafka broker up and running. Next: ingestion API and simulator.
+> Work in progress: ingestion (API, simulator, Kafka), the live consumer and the Streamlit dashboard are in place. Next: historical consumer.
 
-## Planned architecture
-ESP32 / simulator → FastAPI → Kafka
-- live: Supabase → Streamlit, ntfy alerts
-- history: Databricks (Bronze, Silver, Gold with dbt), orchestrated by Airflow
+## Architecture
+ESP32 (planned) / simulator → FastAPI → Kafka
+- live: consumer → Supabase → Streamlit
+- history (planned): Databricks (Bronze, Silver, Gold with dbt), orchestrated by Airflow
+
+Watering notifications are handled by Blynk, directly from the ESP32.
+
 
 ## Setup
 1. `python -m venv .venv` and `.\.venv\Scripts\Activate.ps1`
@@ -40,6 +43,23 @@ docker compose logs -f simulator
 
 API docs: http://localhost:8000/docs
 
+## Run the live consumer
+
+1. Create a Supabase project and run `consumers/live/schema.sql` in the SQL Editor
+2. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (server side only) in `.env`
+3. Start the stack:
+   ```bash
+   docker compose --profile sim --profile live up -d --build
+   docker compose logs -f consumer-live
+   ```
+4. Stop it with `docker compose --profile sim --profile live down`
+
+## Run the dashboard
+
+1. Run `consumers/live/schema.sql` (it includes the read-only policy)
+2. Create `.streamlit/secrets.toml` with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`
+3. `pip install -r dashboard/requirements.txt`
+4. `streamlit run dashboard/app.py`
 
 ## Tests and CI
 
@@ -51,3 +71,4 @@ pytest
 ```
 
 GitHub Actions runs lint, tests, `dbt parse` and Docker builds on every pull request.
+Integration test (needs the stack running): `dotenv -f .env run -- pytest -v -m integration`
