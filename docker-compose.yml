@@ -58,5 +58,17 @@ services:
     mem_limit: 256m
     restart: unless-stopped   
 
+  consumer-history:
+    build: ./consumers/history
+    profiles: ["history"]
+    depends_on: [kafka]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      DATABRICKS_HOST: ${DATABRICKS_HOST}
+      DATABRICKS_TOKEN: ${DATABRICKS_TOKEN}
+      FLUSH_SECONDS: ${FLUSH_SECONDS:-3600}   # :- = default se non impostata
+    mem_limit: 256m
+    restart: unless-stopped
+
 volumes:
   kafka-data:
