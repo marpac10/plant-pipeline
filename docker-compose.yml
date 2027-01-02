@@ -47,6 +47,16 @@ services:
       - api
     mem_limit: 128m
 
+  consumer-live:
+    build: ./consumers/live
+    profiles: ["live"]        
+    depends_on: [kafka]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY}
+    mem_limit: 256m
+    restart: unless-stopped   
 
 volumes:
   kafka-data:
