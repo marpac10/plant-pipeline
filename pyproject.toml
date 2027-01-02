@@ -7,7 +7,7 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["api", "simulator","consumers/live"]
+pythonpath = ["api", "simulator", "consumers/live", "consumers/history"]
 
 addopts = "-m 'not integration'"   # pytest normale li salta
 markers = ["integration: richiede Kafka e API accesi"]
