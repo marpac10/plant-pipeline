@@ -1,4 +1,5 @@
 -r api/requirements.txt
 -r simulator/requirements.txt
+-r consumers/live/requirements.txt
 ruff==0.17.8
 pytest==9.2.0

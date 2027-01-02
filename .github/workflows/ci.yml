@@ -50,8 +50,8 @@ jobs:
       API_KEY: ci-fake-key
     steps:
       - uses: actions/checkout@v7
-      - run: docker compose --profile sim config --quiet   # valida il compose
-      - run: docker compose --profile sim build            # builda senza avviare
+      - run: docker compose --profile sim --profile live config --quiet   # valida il compose
+      - run: docker compose --profile sim --profile live build            # builda senza avviare
       - run: docker compose up -d                 # solo kafka e api
       - run: >
           docker exec kafka /opt/kafka/bin/kafka-topics.sh
