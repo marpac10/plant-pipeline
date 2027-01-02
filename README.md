@@ -2,7 +2,7 @@
 
 End-to-end IoT data pipeline that monitors the soil moisture of a Hypoestes plant.
 
-> Work in progress: ingestion (API, simulator, Kafka) and the live consumer to Supabase are in place. Next: the live consumer and the Streamlit dashboard are in place. Next: historical consumer.
+> Work in progress: ingestion (API, simulator, Kafka), the live consumer and the Streamlit dashboard are in place. Next: historical consumer.
 
 ## Architecture
 ESP32 (planned) / simulator → FastAPI → Kafka
