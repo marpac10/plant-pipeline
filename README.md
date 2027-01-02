@@ -2,7 +2,14 @@
 
 End-to-end IoT data pipeline that monitors the soil moisture of a Hypoestes plant.
 
-> Work in progress: Databricks connectivity validated and local Kafka broker up and running. Next: ingestion API and simulator.
+> Work in progress: ingestion (API, simulator, Kafka) and the live consumer to Supabase are in place. Next: Streamlit dashboard.
+
+## Architecture
+ESP32 (planned) / simulator → FastAPI → Kafka
+- live: consumer → Supabase → Streamlit (planned)
+- history (planned): Databricks (Bronze, Silver, Gold with dbt), orchestrated by Airflow
+
+Watering notifications are handled by Blynk, directly from the ESP32.
 
 ## Planned architecture
 ESP32 / simulator → FastAPI → Kafka
@@ -40,6 +47,17 @@ docker compose logs -f simulator
 
 API docs: http://localhost:8000/docs
 
+## Run the live consumer
+
+1. Create a Supabase project and run `consumers/live/schema.sql` in the SQL Editor
+2. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (server side only) in `.env`
+3. Start the stack:
+   ```bash
+   docker compose --profile sim --profile live up -d --build
+   docker compose logs -f consumer-live
+   ```
+4. Stop it with `docker compose --profile sim --profile live down`
+
 
 ## Tests and CI
 
@@ -51,3 +69,4 @@ pytest
 ```
 
 GitHub Actions runs lint, tests, `dbt parse` and Docker builds on every pull request.
+Integration test (needs the stack running): `dotenv -f .env run -- pytest -v -m integration`
