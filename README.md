@@ -73,3 +73,4 @@ pytest
 GitHub Actions runs lint, tests, `dbt parse` and Docker builds on every pull request.
 Integration test (needs the stack running): `dotenv -f .env run -- pytest -v -m integration`
 The history consumer uploads hourly JSON Lines files to a Databricks Volume (Compose profile "history").
+Databricks jobs load the files into Bronze (Auto Loader) and deduplicate them into Silver (Delta MERGE).
